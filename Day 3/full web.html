@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Reset & Base Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; scroll-behavior: smooth; }
+
+    /* Navbar */
+    nav {
+      position: sticky; top: 0; background: #333; color: #fff;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem; z-index: 1000;
+    }
+    nav .logo { font-size: 1.5rem; }
+    nav ul { display: flex; gap: 1rem; list-style: none; }
+    nav ul li a { color: #fff; text-decoration: none; }
+    .hamburger { display: none; cursor: pointer; }
+
+    /* Hero Section */
+    header {
+      height: 100vh;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; color: #fff;
+    }
+    header h1 { font-size: 3rem; }
+    header p { font-size: 1.2rem; margin: 1rem 0; }
+    header button {
+      padding: 0.8rem 1.5rem; font-size: 1rem;
+      background: #fff; color: #333; border: none; cursor: pointer;
+      border-radius: 5px;
+    }
+
+    /* About Section */
+    #about {
+      padding: 4rem 2rem; text-align: center;
+    }
+    #about img {
+      width: 150px; border-radius: 50%; margin-bottom: 15px;
+    }
+    .skills {
+      display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 30px;
+    }
+    .skill-card {
+      background: #f4f4f4; padding: 15px; border-radius: 8px; width: 150px;
+    }
+
+    /* Projects Section */
+    #projects {
+      padding: 4rem 2rem; background: #f9f9f9;
+    }
+    .project-grid {
+      display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;
+    }
+    .project-card {
+      background: #fff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      width: 300px; transition: transform 0.3s ease;
+    }
+    .project-card:hover { transform: scale(1.05); }
+    .project-card img { width: 100%; border-radius: 8px 8px 0 0; }
+    .project-card .content { padding: 1rem; }
+    .project-card button {
+      margin-top: 1rem; padding: 0.5rem 1rem; border: none;
+      background: #333; color: #fff; border-radius: 5px; cursor: pointer;
+    }
+
+    /* Contact Section */
+    #contact {
+      padding: 4rem 2rem;
+    }
+    form {
+      max-width: 500px; margin: auto; display: flex; flex-direction: column; gap: 1rem;
+    }
+    input, textarea {
+      padding: 0.8rem; border: 1px solid #ccc; border-radius: 5px;
+    }
+    button[type="submit"] {
+      background: #4facfe; color: #fff; border: none; padding: 0.8rem;
+      border-radius: 5px; cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: #333; color: #fff; text-align: center;
+      padding: 2rem 1rem;
+    }
+    .social-icons a {
+      color: #fff; margin: 0 0.5rem; font-size: 1.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul { display: none; flex-direction: column; background: #444; position: absolute; top: 60px; right: 0; width: 200px; }
+      nav ul.active { display: flex; }
+      .hamburger { display: block; color: #fff; font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">Portfolio</div>
+    <ul id="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home">
+    <h1>Ashok</h1>
+    <p>Web Developer & Designer</p>
+    <button onclick="document.getElementById('projects').scrollIntoView()">View My Work</button>
+  </header>
+
+  <!-- About Section -->
+  <section id="about">
+    <img src="09111382a695c5f4e2aae5c306558821.jpg" alt="Profile Picture" />
+    <p>Hello! I'm Ashok, a passionate developer who loves crafting beautiful and functional websites.</p>
+    <div class="skills">
+      <div class="skill-card">HTML</div>
+      <div class="skill-card">CSS</div>
+      <div class="skill-card">JavaScript</div>
+      <div class="skill-card">React</div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2 style="text-align:center;">Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <img src="https://via.placeholder.com/300x200" alt="Project 1" />
+        <div class="content">
+          <h3>Project One</h3>
+          <p>A responsive landing page built with HTML and CSS.</p>
+          <button>View</button>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://via.placeholder.com/300x200" alt="Project 2" />
+        <div class="content">
+          <h3>Project Two</h3>
+          <p>JavaScript-powered to-do list app with local storage.</p>
+          <button>View</button>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://via.placeholder.com/300x200" alt="Project 3" />
+        <div class="content">
+          <h3>Project Three</h3>
+          <p>React-based portfolio site with dynamic routing.</p>
+          <button>View</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2 style="text-align:center;">Contact Me</h2>
+    <form id="contactForm" onsubmit="return validateForm()">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" required />
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Connect with me:</p>
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+    </div>
+    <p>&copy; 2025 Ashok </p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    function toggleMenu() {
+      document.getElementById('nav-links').classList.toggle('active');
+    }
+
+    function validateForm() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Please fill out all')
+      }}
